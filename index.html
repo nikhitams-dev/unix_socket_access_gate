@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Socket Guard | Security Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f3f6fc;
+            color: #17233d;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 245px;
+            background: #111c35;
+            color: white;
+            padding: 30px 20px;
+            position: fixed;
+            height: 100vh;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: 800;
+            margin-bottom: 45px;
+        }
+
+        .brand i {
+            color: #55a7ff;
+            margin-right: 10px;
+        }
+
+        .nav-title {
+            color: #8492ae;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin: 25px 10px 15px;
+        }
+
+        .nav-item {
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 9px;
+            color: #bdc9df;
+            font-size: 14px;
+        }
+
+        .nav-item.active {
+            background: #2463eb;
+            color: white;
+        }
+
+        .nav-item i {
+            width: 25px;
+        }
+
+        .sidebar-footer {
+            position: absolute;
+            bottom: 25px;
+            color: #8492ae;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            margin-left: 245px;
+            width: calc(100% - 245px);
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            font-size: 26px;
+            font-weight: 800;
+        }
+
+        .topbar p {
+            color: #8290a8;
+            margin-top: 7px;
+            font-size: 13px;
+        }
+
+        .status {
+            background: #e1f8ed;
+            color: #13854c;
+            padding: 11px 16px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .status span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #19bd70;
+            border-radius: 50%;
+            margin-right: 7px;
+        }
+
+        /* WELCOME BANNER */
+
+        .welcome {
+            background: linear-gradient(120deg, #1753c7, #367ff3);
+            padding: 30px;
+            border-radius: 17px;
+            color: white;
+            margin-bottom: 28px;
+            box-shadow: 0 10px 25px #2867d52b;
+        }
+
+        .welcome h2 {
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #dceaff;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* STATISTICS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 23px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #17233d08;
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #7e8ba3;
+            font-size: 13px;
+        }
+
+        .stat-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            font-size: 17px;
+        }
+
+        .blue {
+            background: #e7efff;
+            color: #2867e8;
+        }
+
+        .green {
+            background: #e4f8ed;
+            color: #16a05b;
+        }
+
+        .red {
+            background: #ffebeb;
+            color: #e34e4e;
+        }
+
+        .stat-card h2 {
+            font-size: 30px;
+            margin-top: 18px;
+        }
+
+        .stat-card small {
+            color: #95a1b5;
+            font-size: 11px;
+        }
+
+        /* PANELS */
+
+        .panel {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px #17233d08;
+        }
+
+        .panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .panel-heading h3 {
+            font-size: 17px;
+        }
+
+        .panel-heading p {
+            color: #94a0b3;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        /* SECURITY FEATURES */
+
+        .security-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .security-item {
+            background: #f6f8fc;
+            padding: 18px;
+            border-radius: 12px;
+        }
+
+        .security-item i {
+            color: #3479ee;
+            font-size: 20px;
+            margin-bottom: 13px;
+        }
+
+        .security-item h4 {
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .security-item p {
+            color: #8b98ac;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        /* ACTIVITY TABLE */
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th {
+            text-align: left;
+            color: #8c99ae;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 14px 10px;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        td {
+            padding: 16px 10px;
+            border-bottom: 1px solid #f0f2f7;
+            font-size: 12px;
+            color: #596780;
+            white-space: nowrap;
+        }
+
+        tr:hover td {
+            background: #f8faff;
+        }
+
+        .badge {
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .granted {
+            background: #e3f8ec;
+            color: #159452;
+        }
+
+        .denied {
+            background: #ffe9e9;
+            color: #d94242;
+        }
+
+        .info {
+            background: #edf1f8;
+            color: #66758e;
+        }
+
+        .refresh {
+            background: #edf3ff;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 9px;
+            color: #2867df;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .refresh:hover {
+            background: #dce8ff;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #95a1b5;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            color: #9aa5b6;
+            font-size: 11px;
+            padding: 15px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media(max-width: 900px) {
+            .sidebar {
+                width: 190px;
+            }
+
+            .main {
+                margin-left: 190px;
+                width: calc(100% - 190px);
+                padding: 22px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .security-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .sidebar {
+                display: none;
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+                padding: 18px;
+            }
+
+            .topbar h1 {
+                font-size: 21px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <i class="fa-solid fa-shield-halved"></i>
+            Socket Guard
+        </div>
+
+        <div class="nav-title">MAIN MENU</div>
+
+        <div class="nav-item active">
+            <i class="fa-solid fa-chart-pie"></i>
+            Dashboard
+        </div>
+
+        <div class="nav-item">
+            <i class="fa-solid fa-lock"></i>
+            Access Control
+        </div>
+
+        <div class="nav-item">
+            <i class="fa-solid fa-file-lines"></i>
+            Activity Logs
+        </div>
+
+        <div class="nav-title">SYSTEM</div>
+
+        <div class="nav-item">
+            <i class="fa-solid fa-server"></i>
+            Socket Server
+        </div>
+
+        <div class="nav-item">
+            <i class="fa-solid fa-user-shield"></i>
+            Authentication
+        </div>
+
+        <div class="sidebar-footer">
+            <i class="fa-solid fa-circle-check"></i>
+            Security Monitoring<br>
+            Version 1.0.0
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Security Dashboard</h1>
+                <p>Monitor UNIX socket authentication and access activity.</p>
+            </div>
+
+            <div class="status">
+                <span></span>
+                Dashboard Online
+            </div>
+
+        </header>
+
+        <!-- WELCOME -->
+
+        <section class="welcome">
+
+            <h2>Welcome to Socket Guard 👋</h2>
+
+            <p>
+                A UNIX Domain Socket Peer-Credential Access Gate.
+                Monitor client requests, verify operating-system credentials
+                and enforce role-based permissions.
+            </p>
+
+        </section>
+
+        <!-- STATISTICS -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    Total Requests
+
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                </div>
+
+                <h2>{{ total }}</h2>
+                <small>Recorded access decisions</small>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    Access Granted
+
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                </div>
+
+                <h2>{{ granted }}</h2>
+                <small>Authorized requests</small>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    Access Denied
+
+                    <div class="stat-icon red">
+                        <i class="fa-solid fa-ban"></i>
+                    </div>
+                </div>
+
+                <h2>{{ denied }}</h2>
+                <small>Rejected requests</small>
+
+            </div>
+
+        </section>
+
+        <!-- SECURITY ARCHITECTURE -->
+
+        <section class="panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h3>Security Architecture</h3>
+                    <p>Core protection mechanisms</p>
+                </div>
+            </div>
+
+            <div class="security-grid">
+
+                <div class="security-item">
+                    <i class="fa-solid fa-fingerprint"></i>
+                    <h4>Peer Authentication</h4>
+                    <p>
+                        Uses Linux SO_PEERCRED to obtain
+                        client process credentials.
+                    </p>
+                </div>
+
+                <div class="security-item">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <h4>Role-Based Access</h4>
+                    <p>
+                        Checks permissions assigned to
+                        admin, user and guest roles.
+                    </p>
+                </div>
+
+                <div class="security-item">
+                    <i class="fa-solid fa-network-wired"></i>
+                    <h4>UNIX Socket</h4>
+                    <p>
+                        Uses local UNIX domain socket communication
+                        between processes.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- DETAILED ACCESS ACTIVITY -->
+
+        <section class="panel">
+
+            <div class="panel-heading">
+
+                <div>
+                    <h3>Detailed Access Activity</h3>
+                    <p>
+                        Client credentials, roles and authorization decisions
+                    </p>
+                </div>
+
+                <button class="refresh" onclick="location.reload()">
+                    <i class="fa-solid fa-rotate"></i>
+                    Refresh
+                </button>
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Date & Time</th>
+                            <th>PID</th>
+                            <th>UID</th>
+                            <th>GID</th>
+                            <th>Role</th>
+                            <th>Action</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in logs %}
+
+                        <tr>
+
+                            <td>{{ item.timestamp }}</td>
+
+                            <td>{{ item.pid }}</td>
+
+                            <td>{{ item.uid }}</td>
+
+                            <td>{{ item.gid }}</td>
+
+                            <td>
+                                <span class="badge info">
+                                    {{ item.role }}
+                                </span>
+                            </td>
+
+                            <td>{{ item.action }}</td>
+
+                            <td>
+                                {% if item.status == "GRANTED" %}
+
+                                    <span class="badge granted">
+                                        GRANTED
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge denied">
+                                        DENIED
+                                    </span>
+
+                                {% endif %}
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="7" class="empty">
+                                <i class="fa-solid fa-folder-open"></i>
+                                No access activity recorded yet.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+
+        <footer>
+            Socket Guard | UNIX Socket Access Gate | Academic Project
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
